@@ -1,148 +1,149 @@
-# TyshaClip · Clips de video con IA local
+# TyshaClip
 
-**Free to download and use · MIT license · No paid tiers, accounts or subscriptions.**
+**Free video clipping with local AI. No paid tiers, subscriptions, accounts, or paid API keys.**
 
-The app opens in **English** by default. Use the **ES / EN** switch to change languages. Download this repository using **Code → Download ZIP**, extract it, run `INSTALAR.bat` once, then `INICIAR.bat`. Use `INICIAR_CPU.bat` to run without GPU acceleration. Installation requires Internet and may download several GB of tools and models.
+TyshaClip helps you find moments in videos, create clips, reframe them for social media, and add subtitles. It runs in your browser on your computer, using **faster-whisper**, **Ollama**, and **FFmpeg**.
 
-Todas las opciones de diseño, subtítulos y calidad están disponibles gratis. No hay planes Oro/Diamante, pagos Stripe ni conexión a Supabase. Se conservan límites técnicos de tamaño/duración/concurrencia para controlar el consumo de recursos; no se desbloquean pagando.
+The interface opens in **English**. Use **ES / EN** to change languages. All layouts, subtitle styles, translation, AI titles, and quality options are free. There are no Gold or Diamond plans. Technical limits on file size, duration, and concurrent processing remain to manage resources; they are not payment restrictions.
 
-Aplicación de escritorio mediante el navegador para encontrar momentos de un video, recortarlos, cambiar el formato y generar subtítulos. Procesa audio con **Whisper local**, genera texto con **Ollama** y renderiza con **FFmpeg**.
+## Download and run
 
-**Funciona sin una tarjeta NVIDIA.** La configuración inicial usa CPU para Whisper; FFmpeg detecta aceleración compatible y tiene respaldo por CPU. No necesitas claves de Azure, OpenAI, Supabase ni cuentas de pago.
+1. [Download the source ZIP](https://github.com/nixon-pnt/TyshaClip/archive/refs/heads/main.zip), or select **Code → Download ZIP**.
+2. **Extract all files** before running anything.
+3. Double-click **`INSTALAR.bat`** to install tools, create a separate Python environment, and download models. Internet is required; downloads may take several minutes and use several GB.
+4. After successful installation, double-click **`INICIAR.bat`**.
+5. Open **http://127.0.0.1:8501** if the browser does not open automatically.
+6. Upload a local video or enter a supported URL, choose your settings, generate a clip, and download it.
 
-## Inicio rápido en Windows
+Use **`INICIAR_CPU.bat`** to force CPU processing. Keep the application window open while working; close it or press `Ctrl+C` to stop.
 
-1. Descarga este repositorio como ZIP y **extrae todos los archivos**, o clónalo con Git.
-2. Haz doble clic en **`INSTALAR.bat`**. Necesita Internet. Instala las herramientas que faltan, crea un entorno Python separado y descarga los modelos. Las descargas pueden ocupar varios GB y tardar bastante.
-3. Cuando termine correctamente, haz doble clic en **`INICIAR.bat`**.
-4. Abre **http://127.0.0.1:8501** si el navegador no se abre automáticamente.
-5. Sube un video local o introduce una URL compatible. Selecciona el intervalo, diseño y subtítulos y descarga el clip resultante.
+The launcher names are Spanish: `INSTALAR` means **install**, and `INICIAR` means **start**. Installation console messages may also be Spanish. The installer can be rerun and preserves your `.env`. Windows may request administrator approval for system tools. It does not permanently change PowerShell's execution policy.
 
-Para usar CPU de forma explícita, abre **`INICIAR_CPU.bat`**. Conserva la ventana de la aplicación abierta mientras trabajas; ciérrala o pulsa `Ctrl+C` para detenerla.
+## Features
 
-El instalador se puede ejecutar de nuevo. Conserva tu archivo `.env`. Puede aparecer una confirmación de Windows al instalar herramientas del sistema. No cambia permanentemente la política de ejecución de PowerShell.
+- Video uploads and supported URL downloads through yt-dlp.
+- Candidate clip detection using audio energy and speech transcription.
+- Vertical, horizontal, square, podcast, split-screen, and face-tracking layouts.
+- Multiple subtitle styles and optional speech translation **into English** through Whisper.
+- Local titles and metadata through Ollama.
+- Finished clips and history stored in `outputs/`.
+- No cloud login, credit system, payment processing, email service, or cloud storage integration.
 
-## Qué incluye
+AI suggestions can contain errors. Review generated text, timestamps, and clips before publishing.
 
-- Interfaz Streamlit con carga de videos y descarga de clips.
-- Detección de momentos candidatos mediante audio y transcripción.
-- Diseños verticales, horizontales, podcast, pantalla dividida y seguimiento de caras.
-- Subtítulos con estilos y traducción de voz a subtítulos **en inglés**, cuando se activa la tarea de traducción de Whisper.
-- Títulos y metadatos generados con el modelo local de Ollama.
-- Uso local sin inicio de sesión, créditos, suscripciones, correo ni almacenamiento en la nube.
+## Requirements
 
-La selección de momentos y los textos son sugerencias de IA; revisa el resultado antes de publicarlo. Esta edición está pensada para una persona en su propio equipo y escucha solamente en `127.0.0.1`.
-
-## Requisitos
-
-| Componente | Uso | Instalación |
+| Component | Purpose | Setup |
 | --- | --- | --- |
-| Windows 10 22H2 / Windows 11, x64 | Plataforma del instalador | Sistema operativo |
-| Python **3.11 de 64 bits** | Aplicación y bibliotecas | Automática mediante WinGet |
-| FFmpeg y FFprobe, con `libx264` y filtro `subtitles`/libass | Audio, cortes, subtítulos y video | Automática mediante WinGet |
-| faster-whisper + CTranslate2 | Transcripción Whisper local | Automática en `.venv` |
-| Modelo Whisper `small` | Reconocimiento multilingüe | Descarga inicial; caché `.cache/whisper` |
-| Ollama y modelo `gemma3:1b` | Títulos y análisis de texto | Instalación y descarga inicial |
-| Node.js LTS y yt-dlp | Descarga desde sitios compatibles y JavaScript de YouTube | Automática |
-| Streamlit, MediaPipe, OpenCV, librosa y demás bibliotecas | Interfaz, seguimiento y análisis | `requirements.txt` |
+| Windows 10 22H2 or Windows 11, x64 | Installer platform | Operating system |
+| Python **3.11, 64-bit** | Application runtime | WinGet if missing |
+| FFmpeg and FFprobe with `libx264` and `subtitles`/libass | Media rendering | WinGet if missing |
+| faster-whisper and CTranslate2 | Speech recognition | Installed in `.venv` |
+| Whisper `small` | Multilingual transcription | Downloaded to `.cache/whisper` |
+| Ollama and `gemma3:1b` | Local text generation | Installed/downloaded during setup |
+| Node.js LTS and yt-dlp | Video downloads and YouTube JavaScript support | Installed during setup |
+| Streamlit, MediaPipe, OpenCV, librosa and other libraries | Interface and analysis | `requirements.txt` |
 
-Como orientación práctica, se recomiendan **16 GB de RAM** y **15–25 GB libres**, además del espacio para videos y clips. Un equipo con 8 GB puede necesitar `WHISPER_MODEL=base` o `tiny`, videos cortos y menos procesos. Estas cifras son orientativas, no resultados de una medición de rendimiento.
+As practical guidance, allow **16 GB RAM and 15–25 GB free disk space**, plus your videos. These are estimates, not measured minimum requirements. On an 8 GB machine, try Whisper `base` or `tiny`, short videos, and moderate resolutions.
 
-Whisper no requiere PyTorch en esta edición: se usa **faster-whisper/CTranslate2**. El proyecto mantiene MediaPipe en una versión con `mp.solutions`, que usa el seguimiento existente.
+This edition uses faster-whisper/CTranslate2 rather than PyTorch. MediaPipe is pinned to retain the `mp.solutions` interface used by face tracking.
 
-## Equipos con y sin GPU
+## CPU and GPU support
 
-| Equipo | Transcripción | Render de video |
+**An NVIDIA GPU is not required.** Whisper defaults to CPU `int8`. FFmpeg tests available hardware encoders and falls back to CPU `libx264` if necessary.
+
+| Hardware | Speech | Video |
 | --- | --- | --- |
-| Sin GPU dedicada | CPU `int8` | CPU `libx264` |
-| NVIDIA GeForce/RTX compatible | CPU por defecto; CUDA opcional | NVENC si supera la prueba de funcionamiento |
-| AMD / Intel | CPU para Whisper | Encoder compatible si está disponible; CPU como respaldo |
-| macOS / Linux | Instalación manual, sin garantía de validación en este proyecto | Detección según FFmpeg y hardware |
+| CPU only | CPU `int8` | `libx264` |
+| Compatible NVIDIA GPU | Optional CUDA | NVENC when available |
+| AMD or Intel | CPU for Whisper | Compatible encoder when available, otherwise CPU |
+| macOS/Linux | Manual installation; not fully validated here | Depends on hardware and FFmpeg |
 
-Para probar Whisper con NVIDIA, cambia `CLIP_DEVICE=auto` en `.env`. Necesitas un controlador compatible, **CUDA 12/cuBLAS y cuDNN 9** compatibles con CTranslate2 y accesibles al proceso. El instalador básico no instala esos componentes. Tener una RTX o instalar el CUDA Toolkit por sí solo no garantiza que todas las bibliotecas estén disponibles. Si la carga o transcripción por GPU falla, se reintenta por CPU. Consulta los [requisitos oficiales de faster-whisper](https://github.com/SYSTRAN/faster-whisper#gpu).
+Set `CLIP_DEVICE=auto` to try CUDA. Compatible CUDA 12/cuBLAS and cuDNN 9 libraries must be available to CTranslate2; the basic installer does not install them. A GPU alone does not guarantee a working CUDA configuration. Failed GPU model loading or transcription is retried on CPU. See [faster-whisper requirements](https://github.com/SYSTRAN/faster-whisper#gpu).
 
-La aceleración de Ollama es independiente de la de Whisper y FFmpeg. Ollama selecciona su hardware compatible; consulta su [documentación de GPU](https://docs.ollama.com/gpu). El modo CPU de esta aplicación también solicita inferencia por CPU a Ollama.
+Ollama manages its own hardware support. `CLIP_DEVICE=cpu` also requests CPU inference from Ollama. See [Ollama GPU documentation](https://docs.ollama.com/gpu).
 
-## Configuración
+## Configuration
 
-El instalador crea `.env` a partir de [`.env.example`](.env.example). Reinicia la aplicación después de editarlo. Las variables ya establecidas en el entorno tienen prioridad.
+The installer creates `.env` from [`.env.example`](.env.example) only if it does not exist. Restart after editing it. Existing environment variables take precedence.
 
 ```dotenv
 CLIP_DEVICE=cpu
 CLIP_VIDEO_ENCODER=auto
 WHISPER_MODEL=small
+WHISPER_CACHE=.cache/whisper
 OLLAMA_MODEL=gemma3:1b
 OLLAMA_HOST=http://127.0.0.1:11434
+OLLAMA_TIMEOUT=180
 ```
 
-- `CLIP_DEVICE`: `cpu`, `auto` o `cuda`. La opción CUDA conserva respaldo por CPU.
-- `CLIP_VIDEO_ENCODER`: `auto` o `cpu`; consulta `.env.example` para opciones avanzadas.
-- `WHISPER_MODEL`: `tiny`, `base`, `small`, `medium`, etc. Los modelos grandes necesitan más recursos.
-- `OLLAMA_MODEL`: nombre de un modelo **local** instalado en Ollama. Descárgalo previamente con `ollama pull NOMBRE`.
-- `OLLAMA_HOST`: servidor Ollama en el propio equipo; se rechazan servidores remotos.
+- `CLIP_DEVICE`: `cpu`, `auto`, or `cuda`, with CPU fallback.
+- `CLIP_VIDEO_ENCODER`: `auto`, `cpu`, or a supported H.264 encoder identifier.
+- `WHISPER_MODEL`: `tiny`, `base`, `small`, `medium`, or another supported model.
+- `OLLAMA_MODEL`: an installed local model; download alternatives with `ollama pull MODEL_NAME`.
+- `OLLAMA_HOST`: a loopback HTTP address on this computer. Remote hosts and redirects are rejected.
 
-No se incluye ni se necesita `secrets.toml`. `.env`, modelos, registros y videos se excluyen mediante `.gitignore`.
+No `secrets.toml` or paid credentials are required. `.env`, logs, models, caches, and generated videos are excluded from Git.
 
-## Instalación manual
+## Manual installation
 
-Instala Python 3.11, [FFmpeg](https://ffmpeg.org/download.html), [Ollama](https://ollama.com/download) y [Node.js](https://nodejs.org/). Comprueba que `ffmpeg`, `ffprobe` y `node` estén en `PATH`.
+Install Python 3.11, [FFmpeg](https://ffmpeg.org/download.html), [Ollama](https://ollama.com/download), and [Node.js](https://nodejs.org/). Ensure `ffmpeg`, `ffprobe`, and `node` are on `PATH`.
 
-Desde la carpeta del proyecto, en PowerShell:
+From the project folder in PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env  # Solo si todavía no existe .env
+# Only if .env does not already exist:
+Copy-Item .env.example .env
 ollama pull gemma3:1b
 .\.venv\Scripts\python.exe scripts\doctor.py
 .\.venv\Scripts\python.exe -m streamlit run Clip.py --server.address 127.0.0.1
 ```
 
-Ollama debe estar ejecutándose. Si no lo está, inicia su aplicación o ejecuta `ollama serve` en otra terminal. Whisper descarga su modelo en el primer uso si no está en la caché.
+Open Ollama or run `ollama serve` in another terminal. Whisper downloads its model on first use if it is not cached.
 
-En Linux/macOS, el equivalente es `python3.11 -m venv .venv`, usar `.venv/bin/python` y el gestor de paquetes del sistema para FFmpeg/Node. El instalador `.bat` es exclusivo de Windows. La disponibilidad de MediaPipe/CTranslate2 depende del sistema y arquitectura; esta preparación no certifica esos entornos.
+Advanced installer flags on `scripts/install.ps1`: `-SkipModels`, `-SkipOllama`, and `-SkipNode`. Missing optional components limit the corresponding features and are reported.
 
-## Internet, privacidad y archivos
+On Linux/macOS, use `python3.11 -m venv .venv`, `.venv/bin/python`, and your package manager for FFmpeg/Node. The `.bat` installer is Windows-only. MediaPipe/CTranslate2 availability varies by platform and architecture; these environments have not been certified here.
 
-Whisper y Ollama procesan el contenido en el equipo. **Local no significa que toda la interfaz sea desconectada**: instalar herramientas/modelos, descargar videos, ver miniaturas/reproductores externos y cargar fuentes web puede usar Internet. Una vez descargados los modelos, el procesamiento de un archivo local no requiere una API de IA de pago.
+## Privacy and network access
 
-Las descargas de plataformas dependen de sus cambios y restricciones. No todos los videos estarán disponibles. Si una URL falla, puedes usar un archivo local que tengas derecho a procesar. No compartas cookies de tu navegador ni credenciales en el repositorio. Consulta las [dependencias de yt-dlp](https://github.com/yt-dlp/yt-dlp#dependencies).
+Whisper and Ollama process content locally. The distribution does not contain the original owner's API keys, Supabase project, Stripe checkout, Clerk login, Azure services, or YouTube account credentials.
 
-Los archivos temporales se guardan en `cache_videos/` y los clips terminados y su historial en `outputs/`. Puedes descargar los resultados desde la aplicación. Los modelos de Ollama se almacenan en la ubicación administrada por Ollama, fuera del repositorio.
+Local does not mean zero Internet use: tools/models, video downloads, thumbnails, embedded players, and repository links can require network access. Ollama uses a **local API without paid keys**. The app listens on `127.0.0.1` and is intended for personal use, not public server hosting.
 
-## Solución de problemas
+Platforms may restrict downloads or change requirements. If a URL fails, upload a local file you have permission to process. Never commit browser cookies or credentials.
 
-- **No existe WinGet:** instala o actualiza “Instalador de aplicación” de Microsoft, o usa la instalación manual.
-- **La instalación falla:** conserva el mensaje de error, corrige el componente indicado y vuelve a ejecutar `INSTALAR.bat`. No se da por terminada una instalación fallida.
-- **No se encuentra FFmpeg/FFprobe:** vuelve a abrir la aplicación después de instalarlos; verifica ambos comandos en una terminal nueva.
-- **CUDA, cuDNN o memoria de GPU:** inicia con `INICIAR_CPU.bat`. Puedes reducir el modelo Whisper a `base`.
-- **Ollama no responde o el modelo no existe:** abre Ollama y ejecuta `ollama pull gemma3:1b`. Revisa `.env` si cambiaste el modelo.
-- **Procesamiento lento:** en CPU es normal que videos largos tarden; usa un rango menor, modelo más pequeño y resolución moderada.
-- **Fuentes distintas a las vistas en la interfaz:** instala las fuentes opcionales que uses o selecciona una fuente del sistema. No se redistribuye Arial ni otras fuentes propietarias.
-- **Puerto ocupado:** cierra otra instancia de la aplicación o elige otro puerto al ejecutar Streamlit manualmente.
+Temporary files use `cache_videos/`; completed clips and history use `outputs/`. Ollama stores its models outside this repository in its own managed location.
 
-Diagnóstico desde la raíz: `.\.venv\Scripts\python.exe scripts\doctor.py`.
+## Troubleshooting
 
-## Estructura y desarrollo
+- **Missing WinGet:** install/update Microsoft's App Installer, or use manual setup.
+- **Installation error:** resolve the reported component error and rerun `INSTALAR.bat`.
+- **FFmpeg/FFprobe missing:** reopen the app and check both commands in a fresh terminal.
+- **CUDA/cuDNN or GPU memory error:** use `INICIAR_CPU.bat` and a smaller Whisper model.
+- **Ollama unavailable:** open Ollama, run `ollama pull gemma3:1b`, and check `.env`.
+- **Slow processing:** use shorter inputs, smaller models, and moderate resolutions.
+- **Different subtitle fonts:** install your selected optional fonts or use system fonts. Proprietary fonts such as Arial are not redistributed.
+- **Port busy:** stop another instance or choose a different Streamlit port manually.
 
-```text
-Clip.py                 Interfaz y procesamiento de clips
-local_ai.py             Whisper y Ollama locales
-media_runtime.py        Selección de encoder y respaldo por CPU
-requirements.txt        Bibliotecas Python
-INSTALAR.bat            Instalación inicial
-INICIAR.bat             Inicio normal
-INICIAR_CPU.bat         Inicio por CPU
-scripts/                Instalador, diagnóstico y revisión de publicación
-tests/                  Pruebas sin descargar modelos
-docs/                   Guía de publicación y notas de la copia
+Diagnostics: `.\.venv\Scripts\python.exe scripts\doctor.py` from the project root.
+
+## Project and validation
+
+`Clip.py` contains the interface and pipeline; `local_ai.py` handles Whisper/Ollama; `media_runtime.py` handles encoding and CPU fallback. `scripts/` contains installation and diagnostics; `tests/` contains tests without model downloads. Additional preparation notes in `docs/` are in Spanish.
+
+```powershell
+python -m unittest discover -s tests -v
+python scripts/check_publication.py
 ```
 
-Ejecuta `python -m unittest discover -s tests -v` y `python scripts/check_publication.py`. Las pruebas de adaptadores usan simulaciones: no sustituyen una prueba con videos reales y modelos instalados. GitHub Actions ejecuta comprobaciones sin descargar modelos.
+Tests cover adapters, GPU recovery, output path restrictions, free feature access, and English landing translation keys. GitHub Actions checks syntax, tests, and publication files without downloading models.
 
-## Publicación y licencia
+A real synthetic CPU render was tested. Full installation, real model transcription, every layout, and every GPU have **not** been tested end to end. Static translation checks do not replace a complete visual review. Some technical errors and diagnostic messages still use Spanish.
 
-Publica **el contenido de esta carpeta**, siguiendo [la guía de GitHub](docs/PUBLICAR_EN_GITHUB.md). El código original, configuraciones privadas, backend de servicios en la nube, copias antiguas y cachés no forman parte de esta edición local. Consulta [los cambios de preparación](docs/PREPARACION.md).
+## License
 
-Código bajo [licencia MIT](LICENSE). Las herramientas, modelos, fuentes y recursos de terceros conservan sus propias licencias; consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). En particular, Gemma 3 tiene condiciones propias y no adquiere la licencia MIT de este repositorio.
+Code is available under the [MIT License](LICENSE). Dependencies, models, fonts, and third-party assets retain their own terms. Gemma 3 has separate model terms and does not inherit this repository's MIT license. See [third-party notices](THIRD_PARTY_NOTICES.md).

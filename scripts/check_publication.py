@@ -25,7 +25,7 @@ CLOUD_IMPORTS = {'openai', 'azure', 'supabase', 'clerk', 'google_auth_oauthlib'}
 def public_files():
     """Honor .gitignore inside a repository; otherwise inspect the distribution."""
     if (ROOT / '.git').exists():
-        result = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '--cached',
+        result = subprocess.run(['git', '-c', 'safe.directory=' + str(ROOT), '-C', str(ROOT), 'ls-files', '--cached',
                                  '--others', '--exclude-standard', '-z'],
                                 capture_output=True, check=True)
         return [ROOT / name.decode('utf-8') for name in result.stdout.split(b'\0') if name]

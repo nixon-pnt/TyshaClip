@@ -846,6 +846,16 @@ def t(key):
     lang = st.session_state.language
     return TEXTOS[lang].get(key, key)
 
+def option_label(value):
+    if st.session_state.language != 'en' or value is None:
+        return value
+    for original, translated in [('Bordes Negros', 'Black Borders'),
+                                 ('Esquinas', 'Corners'), ('Desactivado', 'Disabled'),
+                                 ('Cine', 'Cinema'), ('Caja', 'Box'),
+                                 ('Cuadrado', 'Square'), ('Vertical Corto', 'Portrait')]:
+        value = value.replace(original, translated)
+    return value
+
 # --- 0. OPTIMIZACIÓN DE CONFIGURACIÓN ---
 # Configuration lives in .streamlit/config.toml. The app does not rewrite it.
 
@@ -6853,7 +6863,7 @@ else:
 
             sc1, sc2, sc3, sc4 = st.columns([1, 1, 1, 0.65])
             with sc1:
-                d_global = st.selectbox(t('strip_design'), options=get_allowed_layouts(), index=None, placeholder=t('select_placeholder'), key="global_design", label_visibility="collapsed")
+                d_global = st.selectbox(t('strip_design'), options=get_allowed_layouts(), format_func=option_label, index=None, placeholder=t('select_placeholder'), key="global_design", label_visibility="collapsed")
                 pass  # All features are free in the local edition.
                 if d_global and "PiP" in d_global:
                     _cam_zona_labels_g = t('cam_options')
@@ -6862,10 +6872,10 @@ else:
                 else:
                     cam_zona_global = None
             with sc2:
-                f_global = st.selectbox(t('strip_format'), get_allowed_formats(), index=0, key="global_format", label_visibility="collapsed")
+                f_global = st.selectbox(t('strip_format'), get_allowed_formats(), format_func=option_label, index=0, key="global_format", label_visibility="collapsed")
                 pass  # All features are free in the local edition.
             with sc3:
-                s_global = st.selectbox(t('strip_subs'), get_allowed_subtitle_styles(), index=min(2, len(get_allowed_subtitle_styles()) - 1), key="global_subs", label_visibility="collapsed")
+                s_global = st.selectbox(t('strip_subs'), get_allowed_subtitle_styles(), format_func=option_label, index=min(2, len(get_allowed_subtitle_styles()) - 1), key="global_subs", label_visibility="collapsed")
                 pass  # All features are free in the local edition.
             with sc4:
                 # Pills S/M/L con session state
@@ -7278,7 +7288,7 @@ else:
             st.markdown(f"<div class='panel-section-label' style='margin-bottom: 12px; font-size: 13px;'>🎛️ {t('config').replace('🎛️ ', '')}</div>", unsafe_allow_html=True)
             cd1, cd2 = st.columns(2)
             with cd1:
-                modo_diseno = st.selectbox(t('design'), options=get_allowed_layouts(), index=None, placeholder=t('design_placeholder'))
+                modo_diseno = st.selectbox(t('design'), options=get_allowed_layouts(), format_func=option_label, index=None, placeholder=t('design_placeholder'))
                 pass  # All features are free in the local edition.
                 if modo_diseno and "PiP" in modo_diseno:
                     _cam_zona_labels_m = t('cam_options')
@@ -7286,13 +7296,13 @@ else:
                     cam_zona_man = _cam_zona_labels_m[_cam_sel_m]
                 else:
                     cam_zona_man = None
-                formato_man = st.selectbox(t('format_lbl'), get_allowed_formats(), index=0)
+                formato_man = st.selectbox(t('format_lbl'), get_allowed_formats(), format_func=option_label, index=0)
                 pass  # All features are free in the local edition.
                 chk_title_man = st.toggle(t('add_title_chk'), False)
                 txt_title_man = st.text_input(t('title_manual'), "POV: TyshaClip") if chk_title_man else ""
 
             with cd2:
-                opcion_subs = st.selectbox(t('subs'), get_allowed_subtitle_styles(), index=min(2, len(get_allowed_subtitle_styles()) - 1))
+                opcion_subs = st.selectbox(t('subs'), get_allowed_subtitle_styles(), format_func=option_label, index=min(2, len(get_allowed_subtitle_styles()) - 1))
                 pass  # All features are free in the local edition.
                 _def_m = SUB_DEFAULTS.get(opcion_subs, SUB_DEFAULTS["🎵 TikTok"])
                 _tiene_caja_m = opcion_subs not in ["🎬 Cine", "🚫 Desactivado"]
