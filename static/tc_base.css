@@ -1,0 +1,8 @@
+
+html, body { background-color: #0f0f10 !important; margin: 0; }
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stToolbarActions"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+.stDeployButton { display:none !important; }

@@ -1,0 +1,17 @@
+# Python 3.11 (64 bits). MediaPipe 0.10.21 conserva mp.solutions.
+streamlit>=1.41,<2
+yt-dlp[default]>=2025.11.12
+faster-whisper>=1.1,<2
+ctranslate2>=4.5,<5
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+# Estas versiones de JAX todavia admiten NumPy 1.x.
+jax==0.4.38
+jaxlib==0.4.38
+librosa>=0.10.2,<0.12
+scipy>=1.11,<1.16
+pandas>=2.2,<3
+Pillow>=10.4,<12
+requests>=2.32,<3
+python-dotenv>=1.0,<2

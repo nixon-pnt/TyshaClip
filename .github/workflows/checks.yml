@@ -1,0 +1,31 @@
+name: Comprobaciones
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Sintaxis Python
+        run: python -m compileall -q Clip.py local_ai.py media_runtime.py auth_guardian.py clip_gating.py scripts tests
+      - name: Pruebas sin modelos
+        run: python -m unittest discover -s tests -v
+      - name: Revisión de publicación
+        run: python scripts/check_publication.py
+      - name: Sintaxis PowerShell
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-ChildItem scripts/*.ps1 | ForEach-Object {
+            $parseErrors = $null
+            $tokens = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
+          }
